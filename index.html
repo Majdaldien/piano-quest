@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Piano Quest</title>
+
+  <!-- Link to manifest -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- iOS specific (so the app looks good when installed) -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="apple-touch-icon" href="icon.png">
+
+  <!-- Register service worker -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("service-worker.js")
+        .then(() => console.log("Service Worker registered!"))
+        .catch(err => console.error("SW registration failed:", err));
+    }
+  </script>
+</head>
+<body style="font-family: sans-serif; text-align: center; padding: 50px;">
+  <h1>🎹 Welcome to Piano Quest</h1>
+  <p>If you see this page, your app is running!</p>
+</body>
+</html>
